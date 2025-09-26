@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ mode|capitalize }} - Study App{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2 class="mb-3">{{ mode|capitalize }}</h2>
+
+    <form id="auth-form" method="post" action="{{ url_for('auth_post', mode=mode) }}">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" name="email" type="email" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input id="password" name="password" type="password" class="form-control" required>
+      </div>
+
+      {% if mode == "signup" %}
+        <div class="mb-3">
+          <label for="role" class="form-label">Role</label>
+          <select id="role" name="role" class="form-select">
+            <option value="student" selected>Student</option>
+            <option value="teacher">Teacher</option>
+          </select>
+        </div>
+      {% endif %}
+
+      <div class="form-check mb-3">
+        <input id="remember" name="remember" class="form-check-input" type="checkbox">
+        <label class="form-check-label" for="remember">Remember me</label>
+      </div>
+
+      <div id="form-alert" class="mb-3" style="display:none;"></div>
+
+      <button type="submit" class="btn btn-primary">{{ mode|capitalize }}</button>
+      {% if mode == "login" %}
+        <a class="btn btn-link" href="{{ url_for('auth', mode='signup') }}">Create account</a>
+      {% else %}
+        <a class="btn btn-link" href="{{ url_for('auth', mode='login') }}">Have an account? Login</a>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('auth-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const data = new FormData(form);
+  const action = form.action;
+  const body = new URLSearchParams();
+  for (const pair of data) body.append(pair[0], pair[1]);
+
+  const resp = await fetch(action, { method: 'POST', body });
+  const json = await resp.json();
+  const alertEl = document.getElementById('form-alert');
+  alertEl.style.display = 'block';
+  if (resp.ok && json.status === 'ok') {
+    window.location.href = json.redirect;
+  } else {
+    alertEl.className = 'alert alert-danger';
+    alertEl.textContent = json.message || 'An error occurred';
+  }
+});
+</script>
+{% endblock %}

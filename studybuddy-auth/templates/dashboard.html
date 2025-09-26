@@ -1,0 +1,108 @@
+<!-- {% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+  <aside class="left-nav" id="leftNav" aria-label="Primary navigation">
+    <nav>
+      <ul class="nav-list">
+        <li><a href="{{ url_for('dashboard') }}">🏠 Home</a></li>
+        <li><a href="#">📚 Subjects</a></li>
+        <li><a href="#">📅 Calendar</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-feed" id="mainFeed">
+
+    <div class="welcome-banner" id="welcomeBanner" role="region" aria-labelledby="welcomeHeading">
+      <img class="avatar" src="{{ url_for('static', filename='img/default-avatar.png') }}" alt="Avatar">
+      <div class="welcome-meta">
+        <h2 id="welcomeHeading">Hi, {{ current_user.email.split('@')[0] | capitalize }}</h2>
+        <div class="streak">🔥 <span id="streakCount">{{ streak_info.count }}</span> day streak</div>
+        <div class="streak-note">Streak counts only study days &gt; 20 minutes.</div>
+        <div class="summary">Today: <strong id="todayCount">{{ tasks_today|length }}</strong> tasks · Next: <span id="nextDeadline">{% if next_deadlines %}{{ next_deadlines[0].title }}{% else %}—{% endif %}</span></div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div>
+        <label for="sortSelect" class="visually-hidden">Sort tasks</label>
+        <select id="sortSelect" aria-label="Sort tasks">
+          <option value="order">Default</option>
+          <option value="priority">Priority</option>
+          <option value="time">Due time</option>
+        </select>
+      </div>
+      <div>
+        <button id="planTomorrowBtn" class="btn-outline">Plan for tomorrow</button>
+      </div>
+    </div>
+
+    <section class="card tasks-card" id="tasksCard">
+      <h3>Today's Tasks</h3>
+      <div id="tasksList" class="tasks-list" aria-live="polite" aria-busy="true">
+
+        <div class="task-skeleton"></div>
+        <div class="task-skeleton"></div>
+        <div class="task-skeleton"></div>
+      </div>
+    </section>
+
+    <section class="card upcoming-card">
+      <h4>Upcoming Deadlines</h4>
+      <ul id="upcomingList">
+        {% for d in next_deadlines %}
+          <li>{{ d.due_at.strftime('%a %d %b %H:%M') }} — {{ d.title }}</li>
+        {% else %}
+          <li>No upcoming deadlines</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section style="display:flex;gap:12px;align-items:flex-start;">
+      <div class="card focus-card">
+        <h4>Focus Block</h4>
+        <div class="presets">
+          <button class="focus-btn" data-min="25" type="button">25</button>
+          <button class="focus-btn" data-min="45" type="button">45</button>
+          <button class="focus-btn" data-min="60" type="button">60</button>
+        </div>
+      </div>
+
+      <div class="card tips-card">
+        <h4>Tips & Motivator</h4>
+        <div id="tipsText">Loading tip…</div>
+        <button id="nextTip" class="btn-link">Next tip</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="right-rail" id="rightRail">
+    <div id="miniCalendar" class="card calendar-card" aria-label="Mini calendar">Drop tasks here</div>
+    <div class="card progress-card">
+      <h5>Progress</h5>
+      <div>Weekly goal: <strong id="weeklyPercent">{{ weekly_goal_progress }}%</strong></div>
+      <div>Today: <strong id="minutesToday">{{ minutes_today }}</strong> min</div>
+    </div>
+    <div class="card shortcuts-card">
+      <button id="addAssignment" class="btn-primary">+ Add Assignment</button>
+      <button id="quickQuiz" class="btn-secondary">Quick Quiz</button>
+      <button id="flashcards" class="btn-secondary">Flashcards</button>
+    </div>
+  </aside>
+</div>
+
+
+<div id="slideOver" class="slide-over" aria-hidden="true"></div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+-->
